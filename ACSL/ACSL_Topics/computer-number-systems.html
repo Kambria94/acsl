@@ -1,0 +1,458 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Computer Number Systems – ACSL Topics – AS Knowledge</title>
+    <link rel="stylesheet" href="../../styles.css">
+</head>
+<body>
+    <header class="site-header">
+        <div class="container site-header-inner">
+            <a href="../../index.html" class="site-brand">AS Knowledge</a>
+            <nav class="site-nav" aria-label="Main">
+                <a href="../../index.html">Home</a>
+                <a href="../acsl.html" aria-current="page">ACSL Topics</a>
+                <a href="../../practice-tests/index.html">Practice Tests</a>
+                <a href="../../contact/index.html">Contact</a>
+                <a href="../../privacy/index.html">Privacy</a>
+            </nav>
+        </div>
+    </header>
+
+    <main class="container container-narrow page">
+        <div class="page-header">
+            <a href="../acsl.html" class="back-link">&larr; Back to Topics</a>
+            <h1>Computer Number Systems</h1>
+            <p class="lead">Binary, octal, decimal, and hexadecimal, and how to convert between them.</p>
+        </div>
+
+        <section class="content-section" id="overview">
+            <h2>Overview</h2>
+            <p>All digital computers are electronic devices that ultimately can do one thing: detect whether an electrical signal is on or off. This basic information, called a <em>bit</em> (<strong>bi</strong>nary digi<strong>t</strong>), has two values:</p>
+            <ul>
+                <li>1 (or <em>true</em>) when the signal is on</li>
+                <li>0 (or <em>false</em>) when the signal is off</li>
+            </ul>
+        </section>
+
+        <section class="content-section" id="key-concepts">
+            <h2>Key Concepts</h2>
+
+            <h3>Number Systems</h3>
+            <div class="number-systems-grid">
+                <div class="system-card">
+                    <h3>Binary (Base-2)</h3>
+                    <p>Uses digits: 0, 1</p>
+                    <p>Example: 10110₂</p>
+                    <p>Used for: Basic computer storage</p>
+                </div>
+                <div class="system-card">
+                    <h3>Octal (Base-8)</h3>
+                    <p>Uses digits: 0-7</p>
+                    <p>Example: 75021₈</p>
+                    <p>Used for: Compact representation of binary</p>
+                </div>
+                <div class="system-card">
+                    <h3>Decimal (Base-10)</h3>
+                    <p>Uses digits: 0-9</p>
+                    <p>Example: 97425</p>
+                    <p>Used for: Human calculations ("Standard" number system)</p>
+                </div>
+                <div class="system-card">
+                    <h3>Hexadecimal/Hex (Base-16)</h3>
+                    <p>Uses digits: 0-9, A-F (10-15)</p>
+                    <p>Example: 54A2DD₁₆</p>
+                    <p>Used for: Compact binary representation, colors</p>
+                </div>
+            </div>
+
+            <h3>Converting to Decimal</h3>
+            <p>To convert a number from any base to decimal (base-10), multiply each digit by its place value and sum the results.</p>
+
+            <h3>Converting from Decimal</h3>
+            <p>To convert from decimal to another base:</p>
+            <div class="conversion-steps">
+                <ol>
+                    <li>Integer divide the decimal number by the target base and set the remainder to the side.</li>
+                    <li>Repeat the process for the quotient until it becomes 0.</li>
+                    <li>The remainders will be the digits of the number in the new base, from bottom to top.</li>
+                </ol>
+            </div>
+
+            <h3>Quick Conversions Between Bases</h3>
+            <p>There are shortcuts for converting between binary, octal, and hexadecimal without going through decimal!</p>
+            <ul>
+                <li><strong>Binary &harr; Octal:</strong> Group binary digits by threes (from right).</li>
+                <li><strong>Binary &harr; Hexadecimal:</strong> Group binary digits by fours (from right).</li>
+                <li><strong>Octal &harr; Hexadecimal:</strong> Convert through binary as an intermediate step.</li>
+            </ul>
+            <div class="tip-box">
+                <p><strong>Pro Tip:</strong> Memorize these patterns:</p>
+                <ul>
+                    <li>Octal: Each digit = 3 binary digits</li>
+                    <li>Hex: Each digit = 4 binary digits</li>
+                    <li>For Octal &harr; Hex: Use binary as a bridge!</li>
+                </ul>
+            </div>
+        </section>
+
+        <section class="content-section" id="examples">
+            <h2>Examples</h2>
+
+            <h3>Converting to Decimal</h3>
+            <div class="example-card">
+                <p class="title">Binary to Decimal</p>
+                <p class="math-expression">1101<sub>2</sub> = (<b>1</b>&times;2<sup>3</sup>) + (<b>1</b>&times;2<sup>2</sup>) + (<b>0</b>&times;2<sup>1</sup>) + (<b>1</b>&times;2<sup>0</sup>) = 8 + 4 + 0 + 1 = 13</p>
+            </div>
+            <div class="example-card">
+                <p class="title">Octal to Decimal</p>
+                <p class="math-expression">175<sub>8</sub> = (<b>1</b>&times;8<sup>2</sup>) + (<b>7</b>&times;8<sup>1</sup>) + (<b>5</b>&times;8<sup>0</sup>) = 64 + 56 + 5 = 125</p>
+            </div>
+            <div class="example-card">
+                <p class="title">Hex to Decimal</p>
+                <p class="math-expression">A5<sub>16</sub> = (<b>10</b>&times;16<sup>1</sup>) + (<b>5</b>&times;16<sup>0</sup>) = 160 + 5 = 165</p>
+            </div>
+
+            <h3>Converting from Decimal</h3>
+            <div class="example-card">
+                <p class="title">Example: Convert 92 to Binary</p>
+                <pre class="conversion-calc">92 ÷ 2 = 46 remainder 0
+46 ÷ 2 = 23 remainder 0
+23 ÷ 2 = 11 remainder 1
+11 ÷ 2 = 5  remainder 1
+5 ÷ 2 = 2   remainder 1
+2 ÷ 2 = 1   remainder 0
+1 ÷ 2 = 0   remainder 1</pre>
+                <p class="result">Reading from bottom up: 92<sub>10</sub> = 1011100<sub>2</sub></p>
+            </div>
+            <div class="example-card">
+                <p class="title">Example: Convert 25847 to Hexadecimal</p>
+                <pre class="conversion-calc">25847 ÷ 16 = 1615 remainder 7
+1615 ÷ 16 = 100  remainder 15 (F)
+100 ÷ 16 = 6     remainder 4
+6 ÷ 16 = 0       remainder 6</pre>
+                <p class="result">Reading from bottom up: 25847<sub>10</sub> = 64F7<sub>16</sub></p>
+            </div>
+
+            <h3>Quick Conversions Between Bases</h3>
+            <div class="example-card">
+                <p class="title">Binary &harr; Octal</p>
+                <p>Group binary digits by threes (from right)</p>
+                <pre class="conversion-calc">Binary to Octal:
+111 101 010 = 752₈
+↓   ↓   ↓
+7   5   2
+
+Octal to Binary:
+375₈ = 011 111 101₂
+       ↓   ↓   ↓
+       3   7   5</pre>
+            </div>
+            <div class="example-card">
+                <p class="title">Binary &harr; Hexadecimal</p>
+                <p>Group binary digits by fours (from right)</p>
+                <pre class="conversion-calc">Binary to Hex:
+1010 1111 = AF₁₆
+↓    ↓
+A    F
+
+Hex to Binary:
+FD₁₆ = 1111 1101₂
+       ↓    ↓
+       F    D</pre>
+            </div>
+            <div class="example-card">
+                <p class="title">Octal &harr; Hexadecimal</p>
+                <p>Convert through binary as an intermediate step:</p>
+                <pre class="conversion-calc">Octal → Binary → Hex:
+375₈ → 011111101₂ → FD₁₆
+
+Hex → Binary → Octal:
+FD₁₆ → 11111101₂ → 375₈</pre>
+            </div>
+        </section>
+
+        <section class="content-section" id="practice">
+            <h2>Practice Problems</h2>
+
+            <div class="practice-problem" data-answers="7BE">
+                <h3>Problem 1 <span class="level">Junior</span></h3>
+                <p>Convert 3676<sub>8</sub> to hexadecimal.</p>
+                <div class="answer-row">
+                    <label class="visually-hidden" for="problem1-answer">Your answer</label>
+                    <input type="text" id="problem1-answer" class="answer-input" placeholder="Enter answer in hex" autocomplete="off">
+                    <button type="button" class="btn" onclick="checkAnswer(this)">Check Answer</button>
+                    <button type="button" class="btn btn-secondary" onclick="showSolution(this)">Show Solution</button>
+                    <button type="button" class="btn btn-ghost" onclick="tryAgain(this)">Try Again</button>
+                </div>
+                <p class="feedback" aria-live="polite"></p>
+                <div class="solution" hidden>
+                    <h4>Solution</h4>
+                    <ol>
+                        <li>Convert octal to binary (3 bits per octal digit): 3676<sub>8</sub> = 011 110 111 110<sub>2</sub></li>
+                        <li>Regroup by 4 bits from the right: 0111 1011 1110<sub>2</sub></li>
+                        <li>Convert each group to hex: 7BE<sub>16</sub></li>
+                    </ol>
+                </div>
+            </div>
+
+            <div class="practice-problem" data-answers="134">
+                <h3>Problem 2 <span class="level">Junior</span></h3>
+                <p>Convert 5C<sub>16</sub> to octal.</p>
+                <div class="answer-row">
+                    <label class="visually-hidden" for="problem2-answer">Your answer</label>
+                    <input type="text" id="problem2-answer" class="answer-input" placeholder="Enter answer in octal" autocomplete="off">
+                    <button type="button" class="btn" onclick="checkAnswer(this)">Check Answer</button>
+                    <button type="button" class="btn btn-secondary" onclick="showSolution(this)">Show Solution</button>
+                    <button type="button" class="btn btn-ghost" onclick="tryAgain(this)">Try Again</button>
+                </div>
+                <p class="feedback" aria-live="polite"></p>
+                <div class="solution" hidden>
+                    <h4>Solution</h4>
+                    <ol>
+                        <li>Convert hex to binary (4 bits per hex digit): 5C<sub>16</sub> = 0101 1100<sub>2</sub></li>
+                        <li>Regroup by 3 bits from the right: 001 011 100<sub>2</sub></li>
+                        <li>Convert each group to octal: 134<sub>8</sub></li>
+                    </ol>
+                </div>
+            </div>
+
+            <div class="practice-problem" data-answers="6">
+                <h3>Problem 3 <span class="level">Junior</span></h3>
+                <p>How many 1s are in the binary representation of 746<sub>8</sub>?</p>
+                <div class="answer-row">
+                    <label class="visually-hidden" for="problem3-answer">Your answer</label>
+                    <input type="text" id="problem3-answer" class="answer-input" placeholder="Enter a count" autocomplete="off">
+                    <button type="button" class="btn" onclick="checkAnswer(this)">Check Answer</button>
+                    <button type="button" class="btn btn-secondary" onclick="showSolution(this)">Show Solution</button>
+                    <button type="button" class="btn btn-ghost" onclick="tryAgain(this)">Try Again</button>
+                </div>
+                <p class="feedback" aria-live="polite"></p>
+                <div class="solution" hidden>
+                    <h4>Solution</h4>
+                    <ol>
+                        <li>Write each octal digit as 3 bits: 7 &rarr; 111, 4 &rarr; 100, 6 &rarr; 110</li>
+                        <li>So 746<sub>8</sub> = 111100110<sub>2</sub></li>
+                        <li>Count the 1 bits: six of them</li>
+                    </ol>
+                </div>
+            </div>
+
+            <div class="practice-problem" data-answers="17">
+                <h3>Problem 4 <span class="level">Junior</span></h3>
+                <p>How many 5s appear in total when the integers from 1 to 75 (decimal) are written in octal?</p>
+                <div class="answer-row">
+                    <label class="visually-hidden" for="problem4-answer">Your answer</label>
+                    <input type="text" id="problem4-answer" class="answer-input" placeholder="Enter a count" autocomplete="off">
+                    <button type="button" class="btn" onclick="checkAnswer(this)">Check Answer</button>
+                    <button type="button" class="btn btn-secondary" onclick="showSolution(this)">Show Solution</button>
+                    <button type="button" class="btn btn-ghost" onclick="tryAgain(this)">Try Again</button>
+                </div>
+                <p class="feedback" aria-live="polite"></p>
+                <div class="solution" hidden>
+                    <h4>Solution</h4>
+                    <p>Write each integer from 1<sub>10</sub> through 75<sub>10</sub> in octal and count every digit 5 (55<sub>8</sub> contributes two).</p>
+                    <ul>
+                        <li>Units-style fives: 5, 15, 25, 35, 45, 65, 75<sub>8</sub> &rarr; 7 fives</li>
+                        <li>The block 50<sub>8</sub>&ndash;57<sub>8</sub> (40<sub>10</sub>&ndash;47<sub>10</sub>): eight leading 5s, plus an extra 5 in 55<sub>8</sub> &rarr; 9 fives</li>
+                        <li>105<sub>8</sub> = 69<sub>10</sub>, which is still &le; 75 &rarr; 1 five</li>
+                    </ul>
+                    <p>Total: 7 + 9 + 1 = 17</p>
+                </div>
+            </div>
+
+            <div class="practice-problem" data-answers="CB">
+                <h3>Problem 5 <span class="level">Intermediate</span></h3>
+                <p>Evaluate the expression and express the final answer in hexadecimal:</p>
+                <p class="math-expression">10<sub>2</sub> &times; 61<sub>16</sub> + 1001<sub>2</sub> &times; (1011<sub>2</sub> &minus; A<sub>16</sub>)</p>
+                <div class="answer-row">
+                    <label class="visually-hidden" for="problem5-answer">Your answer</label>
+                    <input type="text" id="problem5-answer" class="answer-input" placeholder="Enter answer in hex" autocomplete="off">
+                    <button type="button" class="btn" onclick="checkAnswer(this)">Check Answer</button>
+                    <button type="button" class="btn btn-secondary" onclick="showSolution(this)">Show Solution</button>
+                    <button type="button" class="btn btn-ghost" onclick="tryAgain(this)">Try Again</button>
+                </div>
+                <p class="feedback" aria-live="polite"></p>
+                <div class="solution" hidden>
+                    <h4>Solution</h4>
+                    <ol>
+                        <li>Convert each value to decimal: 10<sub>2</sub> = 2, 61<sub>16</sub> = 97, 1001<sub>2</sub> = 9, 1011<sub>2</sub> = 11, A<sub>16</sub> = 10</li>
+                        <li>Parentheses first: 11 &minus; 10 = 1</li>
+                        <li>2 &times; 97 = 194 and 9 &times; 1 = 9</li>
+                        <li>194 + 9 = 203<sub>10</sub> = CB<sub>16</sub></li>
+                    </ol>
+                </div>
+            </div>
+
+            <div class="practice-problem" data-answers="73F">
+                <h3>Problem 6 <span class="level">Intermediate</span></h3>
+                <p>Convert 2023<sub>10</sub> to octal. Write those octal digits in ascending order, then convert that new octal number to hexadecimal.</p>
+                <div class="answer-row">
+                    <label class="visually-hidden" for="problem6-answer">Your answer</label>
+                    <input type="text" id="problem6-answer" class="answer-input" placeholder="Enter answer in hex" autocomplete="off">
+                    <button type="button" class="btn" onclick="checkAnswer(this)">Check Answer</button>
+                    <button type="button" class="btn btn-secondary" onclick="showSolution(this)">Show Solution</button>
+                    <button type="button" class="btn btn-ghost" onclick="tryAgain(this)">Try Again</button>
+                </div>
+                <p class="feedback" aria-live="polite"></p>
+                <div class="solution" hidden>
+                    <h4>Solution</h4>
+                    <ol>
+                        <li>2023 &divide; 8 repeatedly: remainders 7, 4, 7, 3, so 2023<sub>10</sub> = 3747<sub>8</sub></li>
+                        <li>Digits in ascending order: 3477<sub>8</sub></li>
+                        <li>3477<sub>8</sub> = 011 100 111 111<sub>2</sub> = 0111 0011 1111<sub>2</sub> = 73F<sub>16</sub></li>
+                    </ol>
+                </div>
+            </div>
+
+            <div class="practice-problem" data-answers="8A">
+                <h3>Problem 7 <span class="level">Intermediate</span></h3>
+                <p>Evaluate and express the result in hexadecimal:</p>
+                <p class="math-expression">3A<sub>16</sub> + 175<sub>8</sub> &minus; 101101<sub>2</sub></p>
+                <div class="answer-row">
+                    <label class="visually-hidden" for="problem7-answer">Your answer</label>
+                    <input type="text" id="problem7-answer" class="answer-input" placeholder="Enter answer in hex" autocomplete="off">
+                    <button type="button" class="btn" onclick="checkAnswer(this)">Check Answer</button>
+                    <button type="button" class="btn btn-secondary" onclick="showSolution(this)">Show Solution</button>
+                    <button type="button" class="btn btn-ghost" onclick="tryAgain(this)">Try Again</button>
+                </div>
+                <p class="feedback" aria-live="polite"></p>
+                <div class="solution" hidden>
+                    <h4>Solution</h4>
+                    <ol>
+                        <li>3A<sub>16</sub> = 3&times;16 + 10 = 58<sub>10</sub></li>
+                        <li>175<sub>8</sub> = 1&times;64 + 7&times;8 + 5 = 125<sub>10</sub></li>
+                        <li>101101<sub>2</sub> = 32 + 8 + 4 + 1 = 45<sub>10</sub></li>
+                        <li>58 + 125 &minus; 45 = 138<sub>10</sub></li>
+                        <li>138 = 8&times;16 + 10, so 8A<sub>16</sub></li>
+                    </ol>
+                </div>
+            </div>
+
+            <div class="practice-problem" data-answers="6">
+                <h3>Problem 8 <span class="level">Intermediate</span></h3>
+                <p>The octal number 2X5<sub>8</sub> equals 181<sub>10</sub>. What is the octal digit X?</p>
+                <div class="answer-row">
+                    <label class="visually-hidden" for="problem8-answer">Your answer</label>
+                    <input type="text" id="problem8-answer" class="answer-input" placeholder="Enter the digit X" autocomplete="off">
+                    <button type="button" class="btn" onclick="checkAnswer(this)">Check Answer</button>
+                    <button type="button" class="btn btn-secondary" onclick="showSolution(this)">Show Solution</button>
+                    <button type="button" class="btn btn-ghost" onclick="tryAgain(this)">Try Again</button>
+                </div>
+                <p class="feedback" aria-live="polite"></p>
+                <div class="solution" hidden>
+                    <h4>Solution</h4>
+                    <ol>
+                        <li>Expand the place values: 2X5<sub>8</sub> = 2&times;8<sup>2</sup> + X&times;8 + 5 = 128 + 8X + 5 = 133 + 8X</li>
+                        <li>Set equal to 181: 133 + 8X = 181</li>
+                        <li>8X = 48, so X = 6</li>
+                        <li>Check: 265<sub>8</sub> = 2&times;64 + 6&times;8 + 5 = 128 + 48 + 5 = 181<sub>10</sub></li>
+                    </ol>
+                </div>
+            </div>
+
+            <div class="practice-problem" data-answers="953">
+                <h3>Problem 9 <span class="level">Senior</span></h3>
+                <p>Both factors are hexadecimal. Evaluate the product and express it in hexadecimal:</p>
+                <p class="math-expression">1F &times; 4D</p>
+                <div class="answer-row">
+                    <label class="visually-hidden" for="problem9-answer">Your answer</label>
+                    <input type="text" id="problem9-answer" class="answer-input" placeholder="Enter answer in hex" autocomplete="off">
+                    <button type="button" class="btn" onclick="checkAnswer(this)">Check Answer</button>
+                    <button type="button" class="btn btn-secondary" onclick="showSolution(this)">Show Solution</button>
+                    <button type="button" class="btn btn-ghost" onclick="tryAgain(this)">Try Again</button>
+                </div>
+                <p class="feedback" aria-live="polite"></p>
+                <div class="solution" hidden>
+                    <h4>Solution</h4>
+                    <ol>
+                        <li>1F<sub>16</sub> = 16 + 15 = 31<sub>10</sub> and 4D<sub>16</sub> = 64 + 13 = 77<sub>10</sub></li>
+                        <li>31 &times; 77 = 2387<sub>10</sub></li>
+                        <li>2387 &divide; 16: remainders 3, 5, 9, so 953<sub>16</sub></li>
+                    </ol>
+                </div>
+            </div>
+
+            <div class="practice-problem" data-answers="72.6|72.60|072.6|072.60">
+                <h3>Problem 10 <span class="level">Senior</span></h3>
+                <p>Convert 3A.C<sub>16</sub> to octal. Include the octal point in your answer.</p>
+                <div class="answer-row">
+                    <label class="visually-hidden" for="problem10-answer">Your answer</label>
+                    <input type="text" id="problem10-answer" class="answer-input" placeholder="Enter answer in octal, e.g. 12.3" autocomplete="off">
+                    <button type="button" class="btn" onclick="checkAnswer(this)">Check Answer</button>
+                    <button type="button" class="btn btn-secondary" onclick="showSolution(this)">Show Solution</button>
+                    <button type="button" class="btn btn-ghost" onclick="tryAgain(this)">Try Again</button>
+                </div>
+                <p class="feedback" aria-live="polite"></p>
+                <div class="solution" hidden>
+                    <h4>Solution</h4>
+                    <ol>
+                        <li>Hex to binary: 3A.C<sub>16</sub> = 0011 1010 . 1100<sub>2</sub></li>
+                        <li>Regroup by 3 bits, starting from the binary point in both directions: 000 111 010 . 110 000<sub>2</sub></li>
+                        <li>Each group is an octal digit: 072.60<sub>8</sub>, written 72.6<sub>8</sub></li>
+                        <li>Check in decimal: 3A.C<sub>16</sub> = 58 + 12/16 = 58.75, and 72.6<sub>8</sub> = 58 + 6/8 = 58.75</li>
+                    </ol>
+                </div>
+            </div>
+
+            <div class="practice-problem" data-answers="31">
+                <h3>Problem 11 <span class="level">Senior</span></h3>
+                <p>How many positive integers n &le; 500 have a hexadecimal representation that ends in F?</p>
+                <div class="answer-row">
+                    <label class="visually-hidden" for="problem11-answer">Your answer</label>
+                    <input type="text" id="problem11-answer" class="answer-input" placeholder="Enter a count" autocomplete="off">
+                    <button type="button" class="btn" onclick="checkAnswer(this)">Check Answer</button>
+                    <button type="button" class="btn btn-secondary" onclick="showSolution(this)">Show Solution</button>
+                    <button type="button" class="btn btn-ghost" onclick="tryAgain(this)">Try Again</button>
+                </div>
+                <p class="feedback" aria-live="polite"></p>
+                <div class="solution" hidden>
+                    <h4>Solution</h4>
+                    <ol>
+                        <li>A hex value ends in F exactly when n &equiv; 15 (mod 16), so n = 15, 31, 47, &hellip;</li>
+                        <li>The largest such n &le; 500 is 15 + 16k &le; 500, so k &le; 485/16 = 30.3125. Thus k = 0 through 30</li>
+                        <li>That is 31 values. Equivalently: F<sub>16</sub> through 1EF<sub>16</sub> (1FF<sub>16</sub> = 511 is already past 500)</li>
+                    </ol>
+                </div>
+            </div>
+
+            <div class="practice-problem" data-answers="201">
+                <h3>Problem 12 <span class="level">Senior</span></h3>
+                <p>Evaluate A.C<sub>16</sub> &times; 14<sub>8</sub> and express the product in octal.</p>
+                <div class="answer-row">
+                    <label class="visually-hidden" for="problem12-answer">Your answer</label>
+                    <input type="text" id="problem12-answer" class="answer-input" placeholder="Enter answer in octal" autocomplete="off">
+                    <button type="button" class="btn" onclick="checkAnswer(this)">Check Answer</button>
+                    <button type="button" class="btn btn-secondary" onclick="showSolution(this)">Show Solution</button>
+                    <button type="button" class="btn btn-ghost" onclick="tryAgain(this)">Try Again</button>
+                </div>
+                <p class="feedback" aria-live="polite"></p>
+                <div class="solution" hidden>
+                    <h4>Solution</h4>
+                    <ol>
+                        <li>A.C<sub>16</sub> = 10 + 12/16 = 10.75<sub>10</sub></li>
+                        <li>14<sub>8</sub> = 1&times;8 + 4 = 12<sub>10</sub></li>
+                        <li>10.75 &times; 12 = 129<sub>10</sub></li>
+                        <li>129 &divide; 8: 16 remainder 1, then 2 remainder 0, so 201<sub>8</sub></li>
+                    </ol>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="site-footer">
+        <div class="container site-footer-inner">
+            <p>Based on the ACSL Category Descriptions.</p>
+            <nav aria-label="Footer">
+                <a href="../../index.html">Home</a>
+                <a href="../acsl.html">ACSL Topics</a>
+                <a href="../../practice-tests/index.html">Practice Tests</a>
+                <a href="../../contact/index.html">Contact</a>
+                <a href="../../privacy/index.html">Privacy</a>
+            </nav>
+        </div>
+    </footer>
+    <script src="lessons.js"></script>
+</body>
+</html>
